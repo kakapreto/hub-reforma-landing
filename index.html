@@ -9,6 +9,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+@property --orbit-angle{
+  syntax:"<angle>";
+  initial-value:0deg;
+  inherits:false;
+}
 :root{
   color-scheme:dark;
   --bg:#0b0f19;
@@ -102,6 +107,13 @@ a.btn:hover::after{transform:translateX(3px)}
   background:color-mix(in srgb,var(--panel) 48%,transparent);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
 }
+.btn.btn-orbit{
+  border:2px solid transparent;
+  background:linear-gradient(var(--blue),var(--blue)) padding-box,
+    conic-gradient(from var(--orbit-angle,0deg),#10b981,#ffffff,#34d399,#047857,#10b981) border-box;
+  animation:orbit-border 4s linear infinite;
+}
+@keyframes orbit-border{to{--orbit-angle:360deg}}
 .btn.beam{overflow:hidden;isolation:isolate}
 .btn.beam::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -141,6 +153,10 @@ h1{
 .trust-strip span{display:inline-flex;align-items:center;gap:6px}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
 .hero .eyebrow{letter-spacing:0;text-transform:none;font-family:Inter,"Segoe UI",sans-serif;font-size:12px}
+.hero .eyebrow{
+  color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--panel));
+  border-color:color-mix(in srgb,var(--green) 45%,var(--line));
+}
 .hero h1{max-width:760px}
 .hero .trust-strip{gap:10px 18px}
 .trust-strip .check{color:var(--green);font-weight:800}
@@ -227,7 +243,12 @@ h1{
 }
 .mock-row strong{color:var(--ink);font-size:12px}
 .mock-row small{color:var(--muted)}
-.status-pill{white-space:nowrap;color:var(--green);font-size:10px;font-weight:700}
+.status-pill{
+  white-space:nowrap;color:var(--green);font-size:10px;font-weight:700;
+  background:color-mix(in srgb,var(--green) 10%,var(--panel2));
+  border:1px solid color-mix(in srgb,var(--green) 35%,var(--line));
+  border-radius:999px;padding:2px 6px;
+}
 .comparison-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .comparison-card{
   min-width:0;background:var(--panel2);border:1px solid var(--line);
@@ -238,6 +259,7 @@ h1{
 .comparison-metric{padding:10px 0;border-top:1px solid var(--line)}
 .comparison-metric small{display:block;color:var(--muted);font-size:10px}
 .comparison-metric strong{display:block;color:var(--ink);font:700 14px "JetBrains Mono",monospace;margin-top:3px}
+.comparison-card.reform .comparison-metric strong{color:var(--green)}
 .section-cta{margin-top:24px}
 .simulator-demo{margin-top:34px}
 
@@ -268,8 +290,10 @@ h1{
 }
 .plan-card.featured{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),var(--shadow)}
 .plan-label{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.plan-card.featured .plan-label{color:var(--green)}
 .plan-card h3{margin:0;color:var(--ink);font-size:20px}
 .plan-price{color:var(--ink);font-size:30px;font-weight:800;letter-spacing:-.04em}
+:root[data-theme="dark"] .plan-card.featured .plan-price{color:#ffffff}
 .plan-price small{font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted)}
 .plan-yearly{display:none;color:var(--muted);font-size:12px;margin-top:-12px}
 .plan-card ul{list-style:none;padding:0;margin:0;display:grid;gap:11px;flex:1}
@@ -446,7 +470,7 @@ footer{padding:32px 0;color:var(--muted);font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){
   .btn,.btn::after,.billing-toggle::before,.billing-toggle button{transition:none}
-  .btn.beam::before{animation:none}
+  .btn.beam::before,.btn.btn-orbit{animation:none}
 }
 </style>
 </head>
@@ -467,7 +491,7 @@ footer{padding:32px 0;color:var(--muted);font-size:12px}
     <div class="nav-actions">
       <button class="btn secondary sm" id="theme-toggle" type="button" aria-label="Alternar tema">Tema: Escuro</button>
       <a class="btn secondary glass sm" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Entrar</a>
-      <a class="btn beam sm" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Começar agora</a>
+      <a class="btn btn-orbit beam sm" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Começar agora</a>
     </div>
   </div>
 </header>
@@ -484,7 +508,7 @@ footer{padding:32px 0;color:var(--muted);font-size:12px}
           Acompanhe publicações oficiais em tempo real, tire dúvidas com especialistas tributários e simule o impacto financeiro real da CBS e do IBS na sua operação — tudo em uma única plataforma.
         </p>
         <div class="hero-ctas">
-          <a class="btn beam lg" href="#simulador">Simular meu DRE agora</a>
+          <a class="btn btn-orbit beam lg" href="#simulador">Simular meu DRE agora</a>
           <a class="btn secondary lg" href="#funcionalidades">Conhecer a plataforma</a>
         </div>
         <div class="trust-strip">
@@ -556,7 +580,7 @@ footer{padding:32px 0;color:var(--muted);font-size:12px}
           <li><span class="feature-icon">✓</span><div><strong>Suporte técnico especializado</strong><span>Conte com uma segunda opinião para avaliar cenários e próximos passos.</span></div></li>
           <li><span class="feature-icon">↗</span><div><strong>Decisões com mais segurança</strong><span>Combine inteligência normativa e experiência prática na sua análise.</span></div></li>
         </ul>
-        <div class="section-cta"><a class="btn" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Conhecer Consultores Especialistas</a></div>
+        <div class="section-cta"><a class="btn btn-orbit" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Conhecer Consultores Especialistas</a></div>
       </div>
       <div class="feature-visual">
         <div class="visual-panel">
@@ -584,7 +608,7 @@ footer{padding:32px 0;color:var(--muted);font-size:12px}
             <li><span class="feature-icon">↗</span><div><strong>Análise de Margem e Preço</strong><span>Entenda como os tributos podem afetar resultado e precificação.</span></div></li>
             <li><span class="feature-icon">＋</span><div><strong>Cenários Personalizados</strong><span>Ajuste premissas para sua atividade e teste diferentes hipóteses.</span></div></li>
           </ul>
-          <div class="section-cta"><a class="btn beam lg" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Simular meu DRE agora</a> <a class="btn secondary lg" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Criar minha conta no HubReforma</a></div>
+          <div class="section-cta"><a class="btn btn-orbit beam lg" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Simular meu DRE agora</a> <a class="btn secondary lg" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Criar minha conta no HubReforma</a></div>
         </div>
         <div class="feature-visual">
           <div class="visual-panel">
@@ -652,7 +676,7 @@ footer{padding:32px 0;color:var(--muted);font-size:12px}
             <li>Tudo do plano Essencial</li>
             <li>1 Consultoria on-line com especialistas/mês</li>
           </ul>
-          <a class="btn" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Escolher Pro</a>
+          <a class="btn btn-orbit" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Escolher Pro</a>
         </article>
         <article class="plan-card">
           <div class="plan-label">🛡️ Plano 3: Max</div><h3>Max</h3>
