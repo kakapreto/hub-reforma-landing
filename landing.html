@@ -9,11 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@property --orbit-angle{
-  syntax:"<angle>";
-  initial-value:0deg;
-  inherits:false;
-}
 :root{
   color-scheme:dark;
   --bg:#0b0f19;
@@ -107,25 +102,42 @@ a.btn:hover::after{transform:translateX(3px)}
   background:color-mix(in srgb,var(--panel) 48%,transparent);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
 }
-.btn.btn-orbit{
-  border:2px solid transparent;
-  background:linear-gradient(var(--blue),var(--blue)) padding-box,
-    conic-gradient(from var(--orbit-angle,0deg),#10b981,#ffffff,#34d399,#047857,#10b981) border-box;
-  animation:orbit-border 4s linear infinite;
+:root .btn.btn-orbit{
+  isolation:isolate;overflow:hidden;
+  color:#ffffff;border:0;background:transparent;
+  padding:14px 21px;
+  box-shadow:0 0 12px rgba(16,185,129,.35);
 }
-@keyframes orbit-border{to{--orbit-angle:360deg}}
 .btn.beam{overflow:hidden;isolation:isolate}
-.btn.beam::before{
+.btn.beam:not(.btn-orbit)::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.32) 50%,transparent 70%);
   transform:translateX(-150%);animation:button-shimmer 5s ease-in-out infinite;
 }
+:root .btn.btn-orbit::before{
+  content:"";position:absolute;left:50%;top:50%;width:200%;aspect-ratio:1;z-index:-2;
+  background:conic-gradient(#047857 0%,#10b981 28%,#ffffff 40%,#34d399 52%,#047857 75%,#047857 100%);
+  transform:translate(-50%,-50%);animation:orbit-border 3s linear infinite;pointer-events:none;
+}
+:root a.btn.btn-orbit::after{
+  content:"";position:absolute;inset:3px;z-index:-1;width:auto;height:auto;
+  border-radius:inherit;background:#092b23;clip-path:none;transform:none;
+}
+.btn-orbit .btn-arrow{
+  width:14px;height:12px;flex:none;background:currentColor;
+  clip-path:polygon(0 43%,70% 43%,45% 18%,54% 8%,100% 50%,54% 92%,45% 82%,70% 57%,0 57%);
+  transition:transform .2s ease;
+}
+.btn-orbit:hover .btn-arrow{transform:translateX(3px)}
+@keyframes orbit-border{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes button-shimmer{
   0%,65%{transform:translateX(-150%)}
   100%{transform:translateX(150%)}
 }
 .btn.sm{padding:8px 13px;font-size:12px}
 .btn.lg{padding:14px 22px;font-size:14px}
+:root .btn.btn-orbit.sm{padding:11px 16px}
+:root .btn.btn-orbit.lg{padding:17px 25px}
 
 /* Hero */
 .hero{
@@ -154,10 +166,13 @@ h1{
 .dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
 .hero .eyebrow{letter-spacing:0;text-transform:none;font-family:Inter,"Segoe UI",sans-serif;font-size:12px}
 .hero .eyebrow{
-  color:var(--green);background:color-mix(in srgb,var(--green) 10%,var(--panel));
-  border-color:color-mix(in srgb,var(--green) 45%,var(--line));
+  color:#ffffff;background:#092b23;
+  border-color:#047857;
 }
+.hero .eyebrow span{color:#6ee7b7}
 .hero h1{max-width:760px}
+:root[data-theme="dark"] .hero h1{color:#ffffff}
+.hero h1 span{color:var(--green)}
 .hero .trust-strip{gap:10px 18px}
 .trust-strip .check{color:var(--green);font-weight:800}
 
@@ -212,12 +227,13 @@ h1{
 .feature-grid.reverse .feature-visual{order:1}
 .feature-copy .kicker,.plans-head .kicker{
   font:700 11px "JetBrains Mono",monospace;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--blue);margin-bottom:10px;
+  text-transform:uppercase;color:var(--green);margin-bottom:10px;
 }
 .feature-copy h2,.plans-head h2{
   font-size:clamp(26px,3vw,38px);line-height:1.16;letter-spacing:-.03em;
   color:var(--ink);margin:0 0 14px;
 }
+.feature-copy h2 span{color:var(--green)}
 .feature-copy>p,.plans-head>p{color:var(--muted);font-size:15px;margin:0 0 22px}
 .feature-list{list-style:none;padding:0;margin:0;display:grid;gap:15px}
 .feature-list li{display:flex;align-items:flex-start;gap:12px}
@@ -461,6 +477,7 @@ footer{padding:32px 0;color:var(--muted);font-size:12px}
   .nav-links::-webkit-scrollbar{display:none}
   .nav-actions{gap:6px}
   .nav-actions .btn{padding:7px 6px;font-size:10px;gap:4px;white-space:nowrap}
+  :root .nav-actions .btn.btn-orbit{padding:10px 9px}
   .comparison-grid{grid-template-columns:1fr}
   .visual-panel{padding:18px}
   .guarantee{align-items:flex-start;padding:16px}
@@ -469,8 +486,8 @@ footer{padding:32px 0;color:var(--muted);font-size:12px}
   .audit-preview-head,.audit-row{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){
-  .btn,.btn::after,.billing-toggle::before,.billing-toggle button{transition:none}
-  .btn.beam::before,.btn.btn-orbit{animation:none}
+  .btn,.btn::after,.btn-orbit .btn-arrow,.billing-toggle::before,.billing-toggle button{transition:none}
+  .btn.beam::before,:root .btn.btn-orbit::before{animation:none}
 }
 </style>
 </head>
@@ -491,7 +508,7 @@ footer{padding:32px 0;color:var(--muted);font-size:12px}
     <div class="nav-actions">
       <button class="btn secondary sm" id="theme-toggle" type="button" aria-label="Alternar tema">Tema: Escuro</button>
       <a class="btn secondary glass sm" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Entrar</a>
-      <a class="btn btn-orbit beam sm" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Começar agora</a>
+      <a class="btn btn-orbit beam sm" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Começar agora<span class="btn-arrow" aria-hidden="true"></span></a>
     </div>
   </div>
 </header>
@@ -502,13 +519,13 @@ footer{padding:32px 0;color:var(--muted);font-size:12px}
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">🚀 Preparado para a transição tributária 2026–2033</span>
-        <h1 data-alternative="Antecipe as regras da Reforma Tributária e proteja a margem do seu DRE.">Monitoramento da Reforma Tributária, consultoria e impacto no seu DRE.</h1>
+        <span class="eyebrow">🚀 Preparado para a transição tributária <span>2026–2033</span></span>
+        <h1 data-alternative="Antecipe as regras da Reforma Tributária e proteja a margem do seu DRE.">Monitoramento da <span>Reforma Tributária</span>, consultoria e impacto no seu <span>DRE.</span></h1>
         <p class="lead">
           Acompanhe publicações oficiais em tempo real, tire dúvidas com especialistas tributários e simule o impacto financeiro real da CBS e do IBS na sua operação — tudo em uma única plataforma.
         </p>
         <div class="hero-ctas">
-          <a class="btn btn-orbit beam lg" href="#simulador">Simular meu DRE agora</a>
+          <a class="btn btn-orbit beam lg" href="#simulador">Simular meu DRE agora<span class="btn-arrow" aria-hidden="true"></span></a>
           <a class="btn secondary lg" href="#funcionalidades">Conhecer a plataforma</a>
         </div>
         <div class="trust-strip">
@@ -547,7 +564,7 @@ footer{padding:32px 0;color:var(--muted);font-size:12px}
     <div class="container feature-grid">
       <div class="feature-copy">
         <div class="kicker">RADAR LEGISLATIVO EM TEMPO REAL</div>
-        <h2>Nunca mais seja pego de surpresa por uma mudança na lei.</h2>
+        <h2>Nunca mais seja pego de surpresa por uma <span>mudança na lei.</span></h2>
         <p>Tenha um radar tributário que acompanha as publicações oficiais e transforma alterações legais em informação clara para agir com antecedência.</p>
         <ul class="feature-list">
           <li><span class="feature-icon">◉</span><div><strong>Alertas Inteligentes</strong><span>Saiba quando uma publicação relevante exigir atenção para sua operação.</span></div></li>
@@ -573,14 +590,14 @@ footer{padding:32px 0;color:var(--muted);font-size:12px}
     <div class="container feature-grid reverse">
       <div class="feature-copy">
         <div class="kicker">INTELIGÊNCIA COLETIVA E SUPORTE TÉCNICO</div>
-        <h2>Decisões complexas exigem segunda opinião de quem domina o assunto.</h2>
+        <h2>Decisões complexas exigem <span>segunda opinião</span> de quem domina o assunto.</h2>
         <p>Conecte-se a Consultores Especialistas para esclarecer questões tributárias e apoiar decisões com orientação direcionada à sua realidade.</p>
         <ul class="feature-list">
           <li><span class="feature-icon">◎</span><div><strong>Consultoria Direcionada</strong><span>Leve suas dúvidas e receba orientação de Consultores Especialistas.</span></div></li>
           <li><span class="feature-icon">✓</span><div><strong>Suporte técnico especializado</strong><span>Conte com uma segunda opinião para avaliar cenários e próximos passos.</span></div></li>
           <li><span class="feature-icon">↗</span><div><strong>Decisões com mais segurança</strong><span>Combine inteligência normativa e experiência prática na sua análise.</span></div></li>
         </ul>
-        <div class="section-cta"><a class="btn btn-orbit" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Conhecer Consultores Especialistas</a></div>
+        <div class="section-cta"><a class="btn btn-orbit" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Conhecer Consultores Especialistas<span class="btn-arrow" aria-hidden="true"></span></a></div>
       </div>
       <div class="feature-visual">
         <div class="visual-panel">
@@ -601,14 +618,14 @@ footer{padding:32px 0;color:var(--muted);font-size:12px}
       <div class="feature-grid">
         <div class="feature-copy">
           <div class="kicker">PREVISIBILIDADE FINANCEIRA E MARGEM</div>
-          <h2>Saiba exatamente quanto vai sobrar na última linha do seu DRE.</h2>
+          <h2>Saiba exatamente quanto vai sobrar na última linha do seu <span>DRE.</span></h2>
           <p>Compare a referência atual com os efeitos da CBS e do IBS ao longo da transição e transforme premissas tributárias em previsibilidade para seu negócio.</p>
           <ul class="feature-list">
             <li><span class="feature-icon">⇄</span><div><strong>Comparativo Lado a Lado</strong><span>Visualize cenários atual e reforma no mesmo painel.</span></div></li>
             <li><span class="feature-icon">↗</span><div><strong>Análise de Margem e Preço</strong><span>Entenda como os tributos podem afetar resultado e precificação.</span></div></li>
             <li><span class="feature-icon">＋</span><div><strong>Cenários Personalizados</strong><span>Ajuste premissas para sua atividade e teste diferentes hipóteses.</span></div></li>
           </ul>
-          <div class="section-cta"><a class="btn btn-orbit beam lg" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Simular meu DRE agora</a> <a class="btn secondary lg" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Criar minha conta no HubReforma</a></div>
+          <div class="section-cta"><a class="btn btn-orbit beam lg" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Simular meu DRE agora<span class="btn-arrow" aria-hidden="true"></span></a> <a class="btn secondary lg" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Criar minha conta no HubReforma</a></div>
         </div>
         <div class="feature-visual">
           <div class="visual-panel">
@@ -676,7 +693,7 @@ footer{padding:32px 0;color:var(--muted);font-size:12px}
             <li>Tudo do plano Essencial</li>
             <li>1 Consultoria on-line com especialistas/mês</li>
           </ul>
-          <a class="btn btn-orbit" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Escolher Pro</a>
+          <a class="btn btn-orbit" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Escolher Pro<span class="btn-arrow" aria-hidden="true"></span></a>
         </article>
         <article class="plan-card">
           <div class="plan-label">🛡️ Plano 3: Max</div><h3>Max</h3>
