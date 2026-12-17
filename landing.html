@@ -117,7 +117,7 @@ a.btn:hover::after{transform:translateX(3px)}
 :root .btn.btn-orbit::before{
   content:"";position:absolute;left:50%;top:50%;width:200%;aspect-ratio:1;z-index:-2;
   background:conic-gradient(#065f46 0%,#34d399 28%,#ffffff 40%,#6ee7b7 52%,#065f46 75%,#065f46 100%);
-  transform:translate(-50%,-50%);animation:orbit-border 3s linear infinite;pointer-events:none;
+  transform:translate(-50%,-50%);animation:orbit-border 1.2s linear infinite;pointer-events:none;
 }
 :root a.btn.btn-orbit::after{
   content:"";position:absolute;inset:4px;z-index:-1;width:auto;height:auto;
@@ -130,7 +130,7 @@ a.btn:hover::after{transform:translateX(3px)}
     border-radius:999px;background:#ffffff;pointer-events:none;
     box-shadow:0 0 5px 2px #ffffff,0 0 12px 4px #6ee7b7;
     offset-path:inset(2px round 9999px);
-    animation:orbit-spark 3s linear infinite;
+    animation:orbit-spark 1.2s linear infinite;
   }
 }
 .btn-orbit .btn-arrow{
