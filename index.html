@@ -123,6 +123,16 @@ a.btn:hover::after{transform:translateX(3px)}
   content:"";position:absolute;inset:4px;z-index:-1;width:auto;height:auto;
   border-radius:inherit;background:#047857;clip-path:none;transform:none;
 }
+.orbit-spark{display:none}
+@supports (offset-path:inset(2px round 9999px)){
+  .orbit-spark{
+    display:block;position:absolute;top:0;left:0;width:24px;height:5px;
+    border-radius:999px;background:#ffffff;pointer-events:none;
+    box-shadow:0 0 5px 2px #ffffff,0 0 12px 4px #6ee7b7;
+    offset-path:inset(2px round 9999px);
+    animation:orbit-spark 3s linear infinite;
+  }
+}
 .btn-orbit .btn-arrow{
   width:14px;height:12px;flex:none;background:currentColor;
   clip-path:polygon(0 43%,70% 43%,45% 18%,54% 8%,100% 50%,54% 92%,45% 82%,70% 57%,0 57%);
@@ -130,6 +140,7 @@ a.btn:hover::after{transform:translateX(3px)}
 }
 .btn-orbit:hover .btn-arrow{transform:translateX(3px)}
 @keyframes orbit-border{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes orbit-spark{to{offset-distance:100%}}
 @keyframes button-shimmer{
   0%,65%{transform:translateX(-150%)}
   100%{transform:translateX(150%)}
@@ -487,7 +498,7 @@ footer{padding:32px 0;color:var(--muted);font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){
   .btn,.btn::after,.btn-orbit .btn-arrow,.billing-toggle::before,.billing-toggle button{transition:none}
-  .btn.beam::before,:root .btn.btn-orbit::before{animation:none}
+  .btn.beam::before,:root .btn.btn-orbit::before,.orbit-spark{animation:none}
 }
 </style>
 </head>
@@ -508,7 +519,7 @@ footer{padding:32px 0;color:var(--muted);font-size:12px}
     <div class="nav-actions">
       <button class="btn secondary sm" id="theme-toggle" type="button" aria-label="Alternar tema">Tema: Escuro</button>
       <a class="btn secondary glass sm" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Entrar</a>
-      <a class="btn btn-orbit beam sm" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Começar agora<span class="btn-arrow" aria-hidden="true"></span></a>
+      <a class="btn btn-orbit beam sm" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Começar agora<span class="btn-arrow" aria-hidden="true"></span><span class="orbit-spark" aria-hidden="true"></span></a>
     </div>
   </div>
 </header>
@@ -525,7 +536,7 @@ footer{padding:32px 0;color:var(--muted);font-size:12px}
           Acompanhe publicações oficiais em tempo real, tire dúvidas com especialistas tributários e simule o impacto financeiro real da CBS e do IBS na sua operação — tudo em uma única plataforma.
         </p>
         <div class="hero-ctas">
-          <a class="btn btn-orbit beam lg" href="#simulador">Simular meu DRE agora<span class="btn-arrow" aria-hidden="true"></span></a>
+          <a class="btn btn-orbit beam lg" href="#simulador">Simular meu DRE agora<span class="btn-arrow" aria-hidden="true"></span><span class="orbit-spark" aria-hidden="true"></span></a>
           <a class="btn secondary lg" href="#funcionalidades">Conhecer a plataforma</a>
         </div>
         <div class="trust-strip">
@@ -597,7 +608,7 @@ footer{padding:32px 0;color:var(--muted);font-size:12px}
           <li><span class="feature-icon">✓</span><div><strong>Suporte técnico especializado</strong><span>Conte com uma segunda opinião para avaliar cenários e próximos passos.</span></div></li>
           <li><span class="feature-icon">↗</span><div><strong>Decisões com mais segurança</strong><span>Combine inteligência normativa e experiência prática na sua análise.</span></div></li>
         </ul>
-        <div class="section-cta"><a class="btn btn-orbit" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Conhecer Consultores Especialistas<span class="btn-arrow" aria-hidden="true"></span></a></div>
+        <div class="section-cta"><a class="btn btn-orbit" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Conhecer Consultores Especialistas<span class="btn-arrow" aria-hidden="true"></span><span class="orbit-spark" aria-hidden="true"></span></a></div>
       </div>
       <div class="feature-visual">
         <div class="visual-panel">
@@ -625,7 +636,7 @@ footer{padding:32px 0;color:var(--muted);font-size:12px}
             <li><span class="feature-icon">↗</span><div><strong>Análise de Margem e Preço</strong><span>Entenda como os tributos podem afetar resultado e precificação.</span></div></li>
             <li><span class="feature-icon">＋</span><div><strong>Cenários Personalizados</strong><span>Ajuste premissas para sua atividade e teste diferentes hipóteses.</span></div></li>
           </ul>
-          <div class="section-cta"><a class="btn btn-orbit beam lg" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Simular meu DRE agora<span class="btn-arrow" aria-hidden="true"></span></a> <a class="btn secondary lg" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Criar minha conta no HubReforma</a></div>
+          <div class="section-cta"><a class="btn btn-orbit beam lg" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Simular meu DRE agora<span class="btn-arrow" aria-hidden="true"></span><span class="orbit-spark" aria-hidden="true"></span></a> <a class="btn secondary lg" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Criar minha conta no HubReforma</a></div>
         </div>
         <div class="feature-visual">
           <div class="visual-panel">
@@ -693,7 +704,7 @@ footer{padding:32px 0;color:var(--muted);font-size:12px}
             <li>Tudo do plano Essencial</li>
             <li>1 Consultoria on-line com especialistas/mês</li>
           </ul>
-          <a class="btn btn-orbit" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Escolher Pro<span class="btn-arrow" aria-hidden="true"></span></a>
+          <a class="btn btn-orbit" href="https://hubespecialistas2027-production.up.railway.app" target="_blank" rel="noopener">Escolher Pro<span class="btn-arrow" aria-hidden="true"></span><span class="orbit-spark" aria-hidden="true"></span></a>
         </article>
         <article class="plan-card">
           <div class="plan-label">🛡️ Plano 3: Max</div><h3>Max</h3>
